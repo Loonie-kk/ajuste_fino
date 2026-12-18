@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ajuste Fino: Estação NR-17</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="hazard-stripe" aria-hidden="true"></div>
+
+  <!-- HUD Superior -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">NR</div>
+        <div>
+          <div class="brand-kicker">Simulador Industrial</div>
+          <div class="brand-title">Ajuste Fino: Estação NR-17</div>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="hud-pill"><span class="lbl">Fase</span><span id="hud-stage" class="val-stage">0/5</span></div>
+        <div class="hud-pill"><span class="lbl">Pts</span><span id="hud-score" class="val-score">0</span></div>
+        <div class="hud-pill"><span class="lbl">Combo</span><span id="hud-combo" class="val-combo">0x</span></div>
+        <button id="btn-mute" type="button" class="icon-btn" aria-label="Alternar som" title="Som">🔊</button>
+        <button id="btn-restart" type="button" class="icon-btn" title="Reiniciar">↻</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TELA INICIAL -->
+    <section id="screen-intro" class="card anim-enter">
+      <div class="tag">🏭 Ergonomia Industrial • 5 Fases</div>
+      <h1>Ajuste Fino: <span>Estação NR-17</span></h1>
+      <p class="lead">
+        Calibre cadeira, monitor, teclado/mouse, apoio de pés e bancada/iluminação para levar o trabalhador virtual à <strong>zona ergonômica ideal</strong> no seu ritmo. Use os controles deslizantes ou atalhos <kbd>1–5</kbd> + <kbd>←/→</kbd> e <kbd>Enter</kbd> para validar.
+      </p>
+
+      <div class="stage-preview-grid">
+        <div class="stage-mini"><strong>1. Montagem Eletrônica</strong><span>Precisão de bancada e luz</span></div>
+        <div class="stage-mini"><strong>2. Controle de Qualidade</strong><span>Foco visual e pescoço neutro</span></div>
+        <div class="stage-mini"><strong>3. Empacotamento</strong><span>Alcance e apoio lombar</span></div>
+        <div class="stage-mini"><strong>4. CAD / Escritório Técnico</strong><span>Punhos neutros e tela</span></div>
+        <div class="stage-mini"><strong>5. Inspeção Pesada</strong><span>Estabilidade e carga alta</span></div>
+      </div>
+
+      <button id="btn-start" type="button" class="btn-primary">Iniciar Turno →</button>
+    </section>
+
+    <!-- TELA DE JOGO -->
+    <section id="screen-game" class="card anim-enter hidden">
+      <div class="stage-header">
+        <div>
+          <div id="stage-kicker" class="stage-kicker">Fase 1 de 5</div>
+          <h2 id="stage-title" class="stage-title">Montagem Eletrônica</h2>
+          <p id="stage-desc" class="stage-desc">Ajuste os 5 parâmetros para atingir ≥ 85% de conformidade ergonômica.</p>
+        </div>
+        <div id="conform-chip" class="score-chip bad">Conformidade: 0%</div>
+      </div>
+
+      <div class="game-grid">
+        <!-- SVG com linhas de ângulo e coluna de status -->
+        <div class="visual-box">
+          <svg id="ergo-svg" viewBox="0 0 560 360" class="visual-svg" role="img" aria-label="Simulador visual da estação ergonômica">
+            <defs>
+              <linearGradient id="lightCone" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#A3FFE0" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#FFC8A8" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+
+            <!-- Fundo e piso -->
+            <rect x="0" y="0" width="560" height="360" fill="#081210" />
+            <rect x="0" y="318" width="560" height="42" fill="#241812" />
+            <line x1="0" y1="318" x2="560" y2="318" stroke="#8C4216" stroke-width="2.5" />
+
+            <!-- Coluna vertical de status ergonômico -->
+            <rect x="14" y="24" width="16" height="278" rx="8" fill="#13211d" stroke="#8C4216" />
+            <rect id="svg-status-bar" x="16" y="210" width="12" height="90" rx="6" fill="#8C1916" />
+
+            <!-- Cone de iluminação -->
+            <polygon id="svg-light-cone" points="355,24 270,220 490,220" fill="url(#lightCone)" />
+            <rect id="svg-lamp" x="330" y="16" width="56" height="12" rx="5" fill="#FFC8A8" />
+
+            <!-- Bancada -->
+            <rect id="svg-desk" x="285" y="215" width="235" height="16" rx="5" fill="#8C4216" />
+            <rect id="svg-desk-leg" x="470" y="231" width="18" height="87" fill="#5a321a" />
+
+            <!-- Monitor -->
+            <g id="svg-monitor-group">
+              <rect x="435" y="140" width="16" height="75" rx="3" fill="#8C4216" />
+              <rect x="412" y="102" width="66" height="48" rx="6" fill="#0a1412" stroke="#A3FFE0" stroke-width="3" />
+              <line x1="422" y1="116" x2="466" y2="116" stroke="#A3FFE0" stroke-opacity="0.65" stroke-width="2" />
+              <line x1="422" y1="126" x2="454" y2="126" stroke="#FFC8A8" stroke-opacity="0.55" stroke-width="2" />
+            </g>
+
+            <!-- Teclado / Mouse -->
+            <rect id="svg-keyboard" x="320" y="199" width="68" height="14" rx="4" fill="#FFC8A8" />
+
+            <!-- Apoio de pés -->
+            <rect id="svg-footrest" x="235" y="298" width="76" height="20" rx="5" fill="#168C65" />
+
+            <!-- Cadeira -->
+            <rect id="svg-chair-back" x="108" y="138" width="16" height="114" rx="6" fill="#8C4216" />
+            <rect id="svg-chair-seat" x="114" y="242" width="96" height="16" rx="6" fill="#a85522" />
+            <line x1="162" y1="258" x2="162" y2="318" stroke="#FFC8A8" stroke-width="8" />
+            <line x1="125" y1="318" x2="199" y2="318" stroke="#8C4216" stroke-width="6" stroke-linecap="round" />
+
+            <!-- Trabalhador virtual (articulações dinâmicas) -->
+            <g id="svg-worker">
+              <!-- Coxa e perna -->
+              <line id="svg-thigh" x1="162" y1="234" x2="238" y2="246" stroke="#168C65" stroke-width="14" stroke-linecap="round" />
+              <line id="svg-shin" x1="238" y1="246" x2="262" y2="298" stroke="#FFC8A8" stroke-width="12" stroke-linecap="round" />
+              <!-- Tronco -->
+              <line id="svg-torso" x1="162" y1="234" x2="174" y2="152" stroke="#8C4216" stroke-width="18" stroke-linecap="round" />
+              <!-- Braço e antebraço -->
+              <line id="svg-upper-arm" x1="174" y1="162" x2="248" y2="194" stroke="#168C65" stroke-width="11" stroke-linecap="round" />
+              <line id="svg-forearm" x1="248" y1="194" x2="345" y2="202" stroke="#A3FFE0" stroke-width="10" stroke-linecap="round" />
+              <!-- Cabeça -->
+              <circle id="svg-head" cx="182" cy="122" r="22" fill="#FFC8A8" stroke="#0a1412" stroke-width="3" />
+              <!-- Linha de ângulo visual -->
+              <line id="svg-gaze-line" x1="198" y1="120" x2="440" y2="126" stroke="#A3FFE0" stroke-width="1.8" stroke-dasharray="5 5" />
+            </g>
+
+            <!-- Rótulo de ângulo -->
+            <text id="svg-angle-text" x="48" y="42" fill="#A3FFE0" font-size="12" font-weight="800">0%</text>
+          </svg>
+
+          <div class="accuracy-bar-wrap">
+            <div class="accuracy-labels">
+              <span>Zona de Conforto (meta ≥ 85%)</span>
+              <span id="accuracy-pct">0%</span>
+            </div>
+            <div class="accuracy-track">
+              <div id="accuracy-fill" class="accuracy-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel de Sliders -->
+        <div class="controls-box" id="controls-list"></div>
+      </div>
+
+      <div class="action-row">
+        <button id="btn-validate" type="button" class="btn-validate">
+          Ajuste até ≥ 85% para Validar
+        </button>
+        <button id="btn-auto-hint" type="button" class="btn-secondary" title="Centralizar um controle próximo">
+          💡 Dica (-25 pts)
+        </button>
+      </div>
+    </section>
+
+    <!-- TELA DE RESUMO FINAL -->
+    <section id="screen-summary" class="card anim-enter hidden">
+      <div style="text-align:center;">
+        <div id="summary-medal" style="font-size:56px;">🏅</div>
+        <div class="stage-kicker" style="margin-top:6px;">Turno Concluído</div>
+        <h2 id="summary-title" style="margin:4px 0 6px;font-size:clamp(24px,4vw,36px);font-weight:900;">Especialista NR-17</h2>
+        <p id="summary-sub" class="stage-desc"></p>
+      </div>
+
+      <div class="summary-stats">
+        <div class="stat-card"><div class="k">Pontuação</div><div id="sum-score" class="v">0</div></div>
+        <div class="stat-card"><div class="k">Maior Combo</div><div id="sum-combo" class="v">0x</div></div>
+        <div class="stat-card"><div class="k">Conformidade Méd.</div><div id="sum-avg" class="v">0%</div></div>
+        <div class="stat-card"><div class="k">Dicas Usadas</div><div id="sum-hints" class="v">0</div></div>
+      </div>
+
+      <div class="stage-breakdown" id="summary-breakdown"></div>
+
+      <div class="nr-box">
+        <strong>Síntese NR-17 • Ergonomia Industrial</strong>
+        A adaptação do posto de trabalho às características psicofisiológicas do trabalhador — altura de cadeira e bancada, distância/altura do monitor, punhos neutros, apoio plantar e iluminação sem ofuscamento — reduz fadiga, erros e doenças ocupacionais (DORT/LER).
+      </div>
+
+      <button id="btn-play-again" type="button" class="btn-primary">Jogar Novamente ↻</button>
+    </section>
+  </main>
+
+  <!-- Modal Educativo entre Fases -->
+  <div id="stage-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card anim-enter">
+      <div class="modal-top">
+        <span id="modal-badge" class="modal-badge">✓ Fase Concluída</span>
+        <span id="modal-xp" class="modal-xp">+0 pts</span>
+      </div>
+      <h3 id="modal-title" style="margin:0 0 8px;font-size:22px;font-weight:900;"></h3>
+      <p id="modal-msg" style="margin:0;color:#cbd5e1;font-size:14px;line-height:1.55;"></p>
+      <div class="nr-box">
+        <strong>📘 Explicação NR-17</strong>
+        <span id="modal-nr"></span>
+      </div>
+      <button id="modal-next" type="button" class="btn-primary" style="width:100%;">Próxima Fase →</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
